@@ -2349,5 +2349,11 @@ async def main():
         app.settings.port = args.streamable_http_port
         await app.run_streamable_http_async()
 
+# Branch tools are opt-in; the default legacy tool registry stays independent.
+if os.getenv("OPENGAUSS_ENABLE_BRANCHING", "false").lower() in {"true", "1", "yes"}:
+    from .branching.tools import register_tools
+
+    register_tools(app)
+
 if __name__ == "__main__":
     asyncio.run(main())
